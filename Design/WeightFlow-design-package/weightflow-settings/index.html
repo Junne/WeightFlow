@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WeightFlow — Settings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f2f2f7;
+    --group-bg: #ffffff;
+    --ink: #0a0a0a;
+    --ink-2: #3a3a3c;
+    --ink-3: #8e8e93;
+    --ink-4: #c7c7cc;
+    --line: rgba(60,60,67,0.12);
+    --line-strong: rgba(60,60,67,0.18);
+    --green: #34c759;
+    --blue: #007aff;
+    --red: #ff3b30;
+    --orange: #ff9500;
+    --yellow: #ffcc00;
+    --indigo: #5856d6;
+    --teal: #5ac8fa;
+    --pink: #ff2d55;
+  }
+
+  html, body {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(180deg, #e8eaed 0%, #d8dadf 100%);
+    color: var(--ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .stage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    gap: 60px;
+    flex-wrap: wrap;
+  }
+
+  /* ===== Shared iPhone Frame ===== */
+  .phone-wrap { position: relative; }
+
+  .phone-frame {
+    width: 390px;
+    height: 844px;
+    background: #1a1a1c;
+    border-radius: 56px;
+    padding: 12px;
+    box-shadow:
+      0 0 0 2px #0a0a0a,
+      0 30px 60px -20px rgba(0,0,0,0.35),
+      0 50px 100px -30px rgba(0,0,0,0.25),
+      inset 0 0 0 1px rgba(255,255,255,0.05);
+    position: relative;
+  }
+
+  .phone-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 56px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.08), transparent 40%);
+    pointer-events: none;
+  }
+
+  .phone-screen {
+    width: 100%;
+    height: 100%;
+    background: var(--bg);
+    border-radius: 44px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .dynamic-island {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 124px;
+    height: 36px;
+    background: #0a0a0a;
+    border-radius: 22px;
+    z-index: 100;
+  }
+
+  .status-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 32px 0;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    position: relative;
+    z-index: 10;
+  }
+
+  .status-icons { display: flex; align-items: center; gap: 5px; }
+  .status-icons svg { width: 16px; height: 16px; }
+
+  /* ===== Settings Large Title ===== */
+  .header {
+    padding: 6px 16px 8px;
+  }
+  .header .back-row {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--blue);
+    font-size: 16px;
+    font-weight: 500;
+  }
+  .header .back-row svg { width: 18px; height: 18px; }
+  .header h1 {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+    line-height: 1.05;
+    margin-top: 4px;
+  }
+
+  .scroll {
+    height: calc(100% - 50px);
+    overflow-y: auto;
+    padding: 0 16px 110px;
+    scrollbar-width: none;
+  }
+  .scroll::-webkit-scrollbar { display: none; }
+
+  /* ===== Section header (iOS caption) ===== */
+  .sec-cap {
+    font-size: 13px;
+    color: var(--ink-3);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 22px 16px 6px;
+  }
+
+  /* ===== Group (card containing rows) ===== */
+  .group {
+    background: var(--group-bg);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    padding: 11px 16px;
+    min-height: 44px;
+    gap: 12px;
+    position: relative;
+  }
+  .row + .row::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 16px;
+    right: 0;
+    height: 1px;
+    background: var(--line);
+  }
+  .row .ico {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+  }
+  .row .ico svg { width: 16px; height: 16px; }
+  .row .ico.red { background: var(--red); }
+  .row .ico.orange { background: var(--orange); }
+  .row .ico.yellow { background: var(--yellow); color: #1c1c1e; }
+  .row .ico.green { background: var(--green); }
+  .row .ico.blue { background: var(--blue); }
+  .row .ico.indigo { background: var(--indigo); }
+  .row .ico.pink { background: var(--pink); }
+
+  .row .label {
+    font-size: 16px;
+    color: var(--ink);
+    font-weight: 400;
+    flex: 1;
+    letter-spacing: -0.01em;
+  }
+  .row .value {
+    font-size: 16px;
+    color: var(--ink-3);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .row .chevron {
+    color: var(--ink-4);
+    margin-left: 6px;
+  }
+  .row .chevron svg { width: 12px; height: 12px; stroke-width: 3; }
+
+  /* ===== iOS Toggle ===== */
+  .toggle {
+    position: relative;
+    width: 51px;
+    height: 31px;
+    background: var(--green);
+    border-radius: 16px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    flex-shrink: 0;
+  }
+  .toggle.off { background: #e5e5ea; }
+  .toggle .knob {
+    position: absolute;
+    top: 2px;
+    left: 22px;
+    width: 27px;
+    height: 27px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.15), 0 1px 1px rgba(0,0,0,0.05);
+    transition: left 0.2s ease;
+  }
+  .toggle.off .knob { left: 2px; }
+
+  /* ===== Inline value (time / number) ===== */
+  .value-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .badge-count {
+    background: var(--red);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 1px 8px;
+    border-radius: 10px;
+    line-height: 1.4;
+  }
+
+  /* ===== Notification preview ===== */
+  .notif-wrap {
+    padding: 24px 8px 4px;
+  }
+  .notif-cap {
+    font-size: 12px;
+    color: var(--ink-3);
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 8px;
+    letter-spacing: 0.02em;
+  }
+  .notif {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border-radius: 16px;
+    padding: 12px 14px;
+    box-shadow:
+      0 8px 24px -8px rgba(0,0,0,0.18),
+      0 2px 6px rgba(0,0,0,0.05),
+      inset 0 0 0 0.5px rgba(0,0,0,0.04);
+    display: flex;
+    gap: 10px;
+  }
+  .notif .app-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #34c759, #28a745);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(52,199,89,0.3);
+  }
+  .notif .app-icon svg { width: 22px; height: 22px; }
+  .notif .body {
+    flex: 1;
+    min-width: 0;
+  }
+  .notif .meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-3);
+    font-weight: 500;
+    margin-bottom: 1px;
+  }
+  .notif .meta .app { color: var(--ink-2); font-weight: 600; }
+  .notif .title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .notif .message {
+    font-size: 13px;
+    color: var(--ink-2);
+    line-height: 1.35;
+    margin-top: 2px;
+  }
+  .notif .divider {
+    height: 1px;
+    background: var(--line);
+    margin: 8px 0 0;
+  }
+
+  /* ===== Frequency picker (custom inline) ===== */
+  .freq {
+    display: flex;
+    gap: 4px;
+    margin-right: 4px;
+  }
+  .freq-item {
+    font-size: 14px;
+    color: var(--ink-3);
+    font-weight: 500;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .freq-item.on {
+    background: var(--green);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* ===== Tab bar ===== */
+  .tabbar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-top: 0.5px solid var(--line);
+    padding: 8px 12px 28px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 50;
+  }
+  .tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    color: var(--ink-3);
+    font-size: 10px;
+    font-weight: 500;
+    padding: 4px 12px;
+    flex: 1;
+  }
+  .tab.active { color: var(--ink); }
+  .tab svg { width: 24px; height: 24px; }
+
+  .home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    background: var(--ink);
+    border-radius: 3px;
+    z-index: 60;
+  }
+
+  /* ===== Annotations ===== */
+  .annotations {
+    max-width: 420px;
+    padding: 20px;
+  }
+  .annotations .label {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--blue);
+    background: rgba(0, 122, 255, 0.10);
+    padding: 4px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 14px;
+  }
+  .annotations h2 {
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+  }
+  .annotations p.lead {
+    font-size: 16px;
+    color: var(--ink-2);
+    line-height: 1.55;
+    margin-bottom: 24px;
+  }
+  .spec {
+    border-top: 1px solid rgba(60,60,67,0.18);
+    padding: 14px 0;
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: 16px;
+    font-size: 14px;
+  }
+  .spec .k { color: var(--ink-3); font-weight: 500; }
+  .spec .v { color: var(--ink); font-weight: 500; line-height: 1.5; }
+  .spec .v code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: #f0f0f3;
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--ink-2);
+  }
+
+  @media (max-width: 900px) {
+    .stage { padding: 24px 12px; gap: 32px; }
+    .annotations { max-width: 100%; order: 2; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- ===== Phone ===== -->
+  <div class="phone-wrap">
+    <div class="phone-frame">
+      <div class="phone-screen">
+
+        <div class="dynamic-island"></div>
+
+        <div class="status-bar">
+          <span>9:41</span>
+          <div class="status-icons">
+            <svg viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="10" width="2.5" height="5" rx="0.5"/><rect x="5" y="7" width="2.5" height="8" rx="0.5"/><rect x="9" y="4" width="2.5" height="11" rx="0.5"/><rect x="13" y="1" width="2.5" height="14" rx="0.5"/></svg>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M2 6.5C4.5 4 7 2.8 8 2.8s3.5 1.2 6 3.7"/><path d="M4 8.8c1.5-1.5 3-2.4 4-2.4s2.5 0.9 4 2.4"/><path d="M6 11c0.8-0.8 1.5-1.2 2-1.2s1.2 0.4 2 1.2"/></svg>
+            <svg viewBox="0 0 26 14" fill="none">
+              <rect x="0.5" y="0.5" width="22" height="13" rx="3" stroke="currentColor" opacity="0.5"/>
+              <rect x="2" y="2" width="19" height="10" rx="1.5" fill="currentColor"/>
+              <rect x="23.5" y="4" width="2" height="6" rx="1" fill="currentColor" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="header">
+          <div class="back-row">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+            <span>Settings</span>
+          </div>
+          <h1>Reminders</h1>
+        </div>
+
+        <div class="scroll">
+
+          <!-- ===== Reminder Section ===== -->
+          <div class="sec-cap">REMINDER</div>
+          <div class="group">
+            <div class="row">
+              <span class="ico red">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+                </svg>
+              </span>
+              <span class="label">Daily Weight Reminder</span>
+              <div class="toggle">
+                <div class="knob"></div>
+              </div>
+            </div>
+            <div class="row">
+              <span class="ico orange">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3 2"/>
+                </svg>
+              </span>
+              <span class="label">Reminder Time</span>
+              <div class="value-row">
+                <span class="value">20:00</span>
+                <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+              </div>
+            </div>
+            <div class="row">
+              <span class="ico yellow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="2"/>
+                  <path d="M16 2v4M8 2v4M3 10h18"/>
+                </svg>
+              </span>
+              <span class="label">Repeat</span>
+              <div class="value-row">
+                <div class="freq">
+                  <span class="freq-item on">M</span>
+                  <span class="freq-item on">T</span>
+                  <span class="freq-item on">W</span>
+                  <span class="freq-item on">T</span>
+                  <span class="freq-item on">F</span>
+                  <span class="freq-item on">S</span>
+                  <span class="freq-item on">S</span>
+                </div>
+                <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+              </div>
+            </div>
+            <div class="row">
+              <span class="ico indigo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 18v-6a9 9 0 0 1 18 0v6"/>
+                  <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"/>
+                </svg>
+              </span>
+              <span class="label">Sound</span>
+              <div class="value-row">
+                <span class="value">Chime</span>
+                <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== Goal Settings Section ===== -->
+          <div class="sec-cap">GOAL SETTINGS</div>
+          <div class="group">
+            <div class="row">
+              <span class="ico green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <circle cx="12" cy="12" r="5"/>
+                  <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+                </svg>
+              </span>
+              <span class="label">Target Weight</span>
+              <div class="value-row">
+                <span class="value">70 kg</span>
+                <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+              </div>
+            </div>
+            <div class="row">
+              <span class="ico blue">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 12h4l3-9 4 18 3-9h4"/>
+                </svg>
+              </span>
+              <span class="label">Starting Weight</span>
+              <div class="value-row">
+                <span class="value">80 kg</span>
+                <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+              </div>
+            </div>
+            <div class="row">
+              <span class="ico pink">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2"/>
+                  <path d="M3 9h18M9 21V9"/>
+                </svg>
+              </span>
+              <span class="label">Weekly Loss Goal</span>
+              <div class="value-row">
+                <span class="value">0.5 kg</span>
+                <span class="chevron"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== Motivation Section ===== -->
+          <div class="sec-cap">MOTIVATION</div>
+          <div class="group">
+            <div class="row">
+              <span class="ico orange">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/>
+                </svg>
+              </span>
+              <span class="label">Motivational Quotes</span>
+              <div class="toggle">
+                <div class="knob"></div>
+              </div>
+            </div>
+            <div class="row">
+              <span class="ico yellow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2l2.4 7.4H22l-6 4.6 2.3 7.4L12 16.8 5.7 21.4 8 14 2 9.4h7.6z"/>
+                </svg>
+              </span>
+              <span class="label">Celebrate Streaks</span>
+              <div class="toggle">
+                <div class="knob"></div>
+              </div>
+            </div>
+            <div class="row">
+              <span class="ico green">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              </span>
+              <span class="label">Weekly Progress Email</span>
+              <div class="toggle off">
+                <div class="knob"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== Notification Preview ===== -->
+          <div class="notif-wrap">
+            <div class="notif-cap">NOTIFICATION PREVIEW · 20:00</div>
+            <div class="notif">
+              <div class="app-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14M5 12h14"/>
+                </svg>
+              </div>
+              <div class="body">
+                <div class="meta">
+                  <span class="app">WeightFlow</span>
+                  <span>now</span>
+                </div>
+                <div class="title">🌙 Time to record your weight</div>
+                <div class="message">30 seconds today,<br>better habits tomorrow.</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Tab bar -->
+        <div class="tabbar">
+          <div class="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5L12 3l9 7.5V20a2 2 0 0 1-2 2h-4v-7h-6v7H5a2 2 0 0 1-2-2z"/>
+            </svg>
+            <span>Home</span>
+          </div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 7v5l3 2"/>
+            </svg>
+            <span>History</span>
+          </div>
+          <div class="tab">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 20h18"/>
+              <rect x="5" y="11" width="3" height="7" rx="0.5"/>
+              <rect x="10.5" y="6" width="3" height="12" rx="0.5"/>
+              <rect x="16" y="14" width="3" height="4" rx="0.5"/>
+            </svg>
+            <span>Charts</span>
+          </div>
+          <div class="tab active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.3.6.9 1 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>
+            </svg>
+            <span>Settings</span>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Annotations ===== -->
+  <div class="annotations">
+    <span class="label">WeightFlow · Settings</span>
+    <h2>Native iOS, zero learning curve.</h2>
+    <p class="lead">A standard iOS Settings list — grouped white cards, hairline separators, system-style toggles, and colored leading icons. Users already know how to read it before they even open the app.</p>
+
+    <div class="spec">
+      <div class="k">List style</div>
+      <div class="v">3 grouped white cards on <code>#F2F2F7</code> track. UPPERCASE captions in <code>13px / #8E8E93</code>. Hairline separators at <code>rgba(60,60,67,0.12)</code>.</div>
+    </div>
+    <div class="spec">
+      <div class="k">Leading icons</div>
+      <div class="v">7-color system palette (red/orange/yellow/green/blue/indigo/pink). 28px rounded squares, white 2.5px stroke icons. Same grammar as iOS Settings.</div>
+    </div>
+    <div class="spec">
+      <div class="k">Toggles</div>
+      <div class="v">51 × 31 px green pill, white 27px knob with soft shadow. <code>Off = #E5E5EA</code> track. Smooth 0.2s spring transition.</div>
+    </div>
+    <div class="spec">
+      <div class="k">Value rows</div>
+      <div class="v">Right-aligned gray value + chevron. Frequency row uses compact M/T/W/T/F/S/S chips — all green, indicating every day is selected.</div>
+    </div>
+    <div class="spec">
+      <div class="k">Notif preview</div>
+      <div class="v">Frosted iOS lock-screen style card. App icon (green gradient, + symbol) + WeightFlow header + "🌙 Time to record…" title + body line. <code>backdrop-filter: blur(30px)</code>.</div>
+    </div>
+    <div class="spec">
+      <div class="k">Hierarchy</div>
+      <div class="v">Big title at top, sections visually separated by uppercase captions, only one toggle per conceptual switch. No nested settings trees.</div>
+    </div>
+    <div class="spec">
+      <div class="k">Defaults</div>
+      <div class="v">Reminder: ON · Time 20:00 · All 7 days · Chime sound. Quotes: ON. Streaks: ON. Email: OFF (less pushy).</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
